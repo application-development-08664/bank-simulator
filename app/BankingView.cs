@@ -7,7 +7,7 @@ namespace ATMApp.View
     {
         public static void Run()
         {
-            string studentName = "Your Name Here";
+            string studentName = "Francis Justin B. Ingalls";
             double balance = 1000.00;
 
             Console.WriteLine(studentName);
