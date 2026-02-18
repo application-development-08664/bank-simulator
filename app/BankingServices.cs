@@ -1,26 +1,43 @@
-namespace ATMApp.Services
+class BankingServices
 {
-    public static class BankingServices
+    private double balance = 1000.00;
+    private List<string> transactions = new List<string>();
+
+    public double GetBalance()
     {
-        // Option 1: Pass-by-value
-        public static double GetBalance(double balance)
-        {
-            return balance;
-        }
+        return balance;
+    }
 
-        // Option 2: ref (Deposit)
-        public static bool Deposit(ref double balance, double amount)
+    public void Deposit(double amount)
+    {
+        if (amount > 0)
         {
-            return false; //placeholder return value, replace with actual implementation
+            balance += amount;
+            transactions.Add("Deposited: ₱" + amount.ToString("F2"));
+            Console.WriteLine("Deposit successful.");
         }
+        else
+        {
+            Console.WriteLine("Invalid deposit amount.");
+        }
+    }
 
-        // Option 3: ref + out (Withdraw)
-        public static void Withdraw(
-            ref double balance,
-            double amount,
-            out bool isSuccessful)
+    public void Withdraw(double amount)
+    {
+        if (amount > 0 && amount <= balance)
         {
-            isSuccessful = false; //placeholder value, replace with actual implementation
+            balance -= amount;
+            transactions.Add("Withdrawn: ₱" + amount.ToString("F2"));
+            Console.WriteLine("Withdrawal successful.");
         }
+        else
+        {
+            Console.WriteLine("Insufficient balance or invalid amount.");
+        }
+    }
+
+    public List<string> GetTransactions()
+    {
+        return transactions;
     }
 }
